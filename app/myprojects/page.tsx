@@ -721,7 +721,6 @@ const handleLike = async (projectId: string) => {
                 const likeCount = project._count?.likes || 0
                 const commentCount = project._count?.comments || 0
                 const isLiked = project.isLiked || likedProjects.has(project.id)
-                                console.log("isliked",isLiked)
 
                 return (
                   <Card key={project.id} padding="lg" radius="md" withBorder style={{ backgroundColor: isDark ? theme.colors.dark[6] : 'white' }}>

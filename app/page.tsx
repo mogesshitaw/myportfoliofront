@@ -143,16 +143,23 @@ export default function HomePage() {
   const fetchData = async () => {
     setLoading(true);
     setError(null);
-    
+
     try {
-      const projectsResponse = await apiClient.get('/projects/featured?limit=6');
-      if (projectsResponse.data.success) {
-        setFeaturedProjects(projectsResponse.data.data);
+      const [projectsResult, testimonialsResult] = await Promise.allSettled([
+        apiClient.get('/projects/featured?limit=6'),
+        apiClient.get('/testimonials?active=true&limit=6'),
+      ]);
+
+      if (projectsResult.status === 'fulfilled' && projectsResult.value.data.success) {
+        setFeaturedProjects(projectsResult.value.data.data);
       }
-      
-      const testimonialsResponse = await apiClient.get('/testimonials?active=true&limit=6');
-      if (testimonialsResponse.data.success) {
-        setTestimonials(testimonialsResponse.data.data);
+
+      if (testimonialsResult.status === 'fulfilled' && testimonialsResult.value.data.success) {
+        setTestimonials(testimonialsResult.value.data.data);
+      }
+
+      if (projectsResult.status === 'rejected' && testimonialsResult.status === 'rejected') {
+        setError('Failed to load data');
       }
     } catch (error: any) {
       console.error('Failed to fetch data:', error);
@@ -189,33 +196,8 @@ useEffect(() => {
     }
   };
 
-  // Add mounted state at the top of your component
-
-useEffect(() => {
-  setMounted(true);
-}, []);
-
 // Prevent Hydration mismatch
   if (!mounted) return null;
-// Then update your loading section
-if (loading) {
-  return (
-    <>
-      <Navbar />
-       <Box style={{ 
-        minHeight: 'calc(100vh - 70px)', 
-        backgroundColor: '#f8f9fa'  // Fixed color for SSR
-      }}>
-        <Center style={{ height: 'calc(100vh - 70px)' }}>
-          <Stack align="center" gap="md">
-            <Loader size="lg" color="blue" />  {/* Fixed color, not using isDark */}
-            <Text c="dimmed">Loading projects...</Text>
-          </Stack>
-        </Center>
-      </Box>
-    </>
-  );
-}
   // Personal info
   const personalInfo = {
     name: 'Moges Shitaw',
@@ -305,25 +287,6 @@ if (loading) {
     tags: project.technologies?.slice(0, 3) || [],
     link: `/myprojects/${project.id}`
   });
-
-  if (!mounted || loading) {
-    return (
-      <Box style={{ minHeight: '100vh', background: isDark ? '#0a0a0a' : '#f8f9fa' }}>
-        <Navbar />
-        <Center style={{ minHeight: 'calc(100vh - 70px)' }}>
-          <Stack align="center" gap="md">
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-            >
-              <Loader size="lg" color={isDark ? 'white' : 'blue'} />
-            </motion.div>
-            <Text c="dimmed">Loading portfolio...</Text>
-          </Stack>
-        </Center>
-      </Box>
-    );
-  }
 
   return (
     <Box style={{ background: isDark ? '#0a0a0a' : '#f8f9fa', minHeight: '100vh', overflowX: 'hidden' }}>
@@ -832,7 +795,14 @@ if (loading) {
             </Stack>
           </motion.div>
 
-          {featuredProjects.length === 0 ? (
+          {loading ? (
+            <Center py={40}>
+              <Stack align="center" gap="sm">
+                <Loader size="md" color={isDark ? 'white' : 'blue'} />
+                <Text size="sm" c="dimmed">Loading featured projects...</Text>
+              </Stack>
+            </Center>
+          ) : featuredProjects.length === 0 ? (
             <Center py={40}>
               <Stack align="center" gap="sm">
                 <IconFolder size={48} color={isDark ? theme.colors.gray[6] : theme.colors.gray[5]} />
@@ -940,7 +910,14 @@ if (loading) {
       </Stack>
     </motion.div>
 
-    {testimonials.length === 0 ? (
+    {loading ? (
+      <Center py={40}>
+        <Stack align="center" gap="sm">
+          <Loader size="md" color={isDark ? 'white' : 'blue'} />
+          <Text size="sm" c="dimmed">Loading testimonials...</Text>
+        </Stack>
+      </Center>
+    ) : testimonials.length === 0 ? (
       <Center py={40}>
         <Stack align="center" gap="sm">
           <IconStar size={48} color={isDark ? theme.colors.gray[6] : theme.colors.gray[5]} />
@@ -1124,7 +1101,14 @@ if (loading) {
         </Group>
       </Box>
     )}
-     {testimonials.length === 0 ? (
+     {loading ? (
+      <Center py={40}>
+        <Stack align="center" gap="sm">
+          <Loader size="md" color={isDark ? 'white' : 'blue'} />
+          <Text size="sm" c="dimmed">Loading testimonials...</Text>
+        </Stack>
+      </Center>
+    ) : testimonials.length === 0 ? (
           <Group justify="center" mt="xl">
             <Button
               component={Link}
