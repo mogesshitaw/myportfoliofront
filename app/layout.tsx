@@ -86,7 +86,6 @@ export const metadata: Metadata = {
     google: "ELR30G6xXst-RZP_0c_0p0tYmRAtWAZvfh-igJf6abw",
   },
 };
-
 const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
