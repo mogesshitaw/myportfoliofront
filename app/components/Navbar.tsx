@@ -137,10 +137,19 @@ export default function Navbar() {
                 style={{
                   width: 40,
                   height: 40,
-                  borderRadius: rem(12),
-                  background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
+                  borderRadius: '50%',
+                  overflow: 'hidden',
+                  border: '1px solid rgba(102,126,234,0.4)',
                 }}
-              />
+              >
+                <Image
+                  src="/images/ms-logo.jpg"
+                  alt="MS Tech logo"
+                  width={40}
+                  height={40}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.04)' }}
+                />
+              </Box>
               <Title order={3}>Moges Shitaw</Title>
             </Box>
             <Group gap="xs">
@@ -174,14 +183,18 @@ export default function Navbar() {
                 style={{
                   width: 40,
                   height: 40,
-                  borderRadius: rem(12),
-                  background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  borderRadius: '50%',
+                  overflow: 'hidden',
+                  border: '1px solid rgba(102,126,234,0.4)',
                 }}
               >
-                <span style={{ color: 'white', fontWeight: 'bold', fontSize: rem(18) }}>MS</span>
+                <Image
+                  src="/images/ms-logo.jpg"
+                  alt="MS Tech logo"
+                  width={40}
+                  height={40}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.04)' }}
+                />
               </Box>
               <Title order={3}>Ms Portfolios</Title>
             </Box>
@@ -238,30 +251,22 @@ export default function Navbar() {
     style={{
       width: 44,
       height: 44,
-      borderRadius: rem(12),
+      borderRadius: '50%',
+      overflow: 'hidden',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      // 🔥 Dark glass background (like image)
-      background: isDark
-        ? 'linear-gradient(135deg, rgba(30,30,50,0.8), rgba(20,20,35,0.8))'
-        : 'linear-gradient(135deg, #eef2ff, #f5f3ff)',
-
-      // Glow border
-      border: '1px solid rgba(102,126,234,0.4)',
-
-      // Soft glow shadow
+      border: '1.5px solid rgba(102,126,234,0.5)',
       boxShadow: '0 4px 15px rgba(102,126,234,0.25)',
-
-      backdropFilter: 'blur(12px)',
+      flexShrink: 0,
     }}
   >
     <Image
-      src="/images/logo.png"
-      alt="logo"
-      width={48}
-      height={48}
-      style={{ objectFit: 'contain' }}
+      src="/images/ms-logo.jpg"
+      alt="MS Tech logo"
+      width={44}
+      height={44}
+      style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.04)' }}
     />
   </Box>
 

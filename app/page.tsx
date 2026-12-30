@@ -94,7 +94,25 @@ interface Testimonial {
   isActive: boolean;
 }
 
-// Animation variants
+// Deterministic particle coordinates to avoid SSR/client hydration mismatches
+function createParticles(count: number, sizeRange: number, minSize: number, seedOffset: number) {
+  let state = 1337 + seedOffset;
+  const next = () => {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+  return Array.from({ length: count }, () => ({
+    width: Number((next() * sizeRange + minSize).toFixed(2)),
+    height: Number((next() * sizeRange + minSize).toFixed(2)),
+    x: `${(next() * 100).toFixed(2)}%`,
+    y: `${(next() * 100).toFixed(2)}%`,
+    duration: Number((next() * 3 + 2).toFixed(2)),
+    delay: Number((next() * 2).toFixed(2)),
+  }));
+}
+
+const HERO_PARTICLES = createParticles(50, 4, 2, 1);
+const CTA_PARTICLES = createParticles(20, 6, 2, 101);
 
 
 export default function HomePage() {
@@ -125,8 +143,9 @@ export default function HomePage() {
   
   const { colorScheme } = useMantineColorScheme();
   const theme = useMantineTheme();
-  const isDark = colorScheme === 'dark';
-  const isMobile = useMediaQuery('(max-width: 768px)');
+  const isDark = mounted && colorScheme === 'dark';
+  const rawIsMobile = useMediaQuery('(max-width: 768px)');
+  const isMobile = mounted ? rawIsMobile : false;
 
   useEffect(() => {
     setMounted(true);
@@ -196,8 +215,6 @@ useEffect(() => {
     }
   };
 
-// Prevent Hydration mismatch
-  if (!mounted) return null;
   // Personal info
   const personalInfo = {
     name: 'Moges Shitaw',
@@ -348,26 +365,26 @@ useEffect(() => {
             zIndex: 0,
           }}
         >
-          {[...Array(50)].map((_, i) => (
+          {HERO_PARTICLES.map((particle, i) => (
             <motion.div
               key={i}
               style={{
                 position: 'absolute',
-                width: Math.random() * 4 + 2,
-                height: Math.random() * 4 + 2,
+                width: particle.width,
+                height: particle.height,
                 background: 'rgba(255, 255, 255, 0.3)',
                 borderRadius: '50%',
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
+                left: particle.x,
+                top: particle.y,
               }}
               animate={{
                 y: [0, -30, 0],
                 opacity: [0.3, 0.6, 0.3],
               }}
               transition={{
-                duration: Math.random() * 3 + 2,
+                duration: particle.duration,
                 repeat: Infinity,
-                delay: Math.random() * 2,
+                delay: particle.delay,
               }}
             />
           ))}
@@ -1101,14 +1118,7 @@ useEffect(() => {
         </Group>
       </Box>
     )}
-     {loading ? (
-      <Center py={40}>
-        <Stack align="center" gap="sm">
-          <Loader size="md" color={isDark ? 'white' : 'blue'} />
-          <Text size="sm" c="dimmed">Loading testimonials...</Text>
-        </Stack>
-      </Center>
-    ) : testimonials.length === 0 ? (
+     {!loading && (testimonials.length === 0 ? (
           <Group justify="center" mt="xl">
             <Button
               component={Link}
@@ -1119,7 +1129,7 @@ useEffect(() => {
               Share your Exprience
             </Button>
           </Group>
-         ):(
+         ) : (
           <Group justify="center" mt="xl">
             <Button
               component={Link}
@@ -1130,7 +1140,7 @@ useEffect(() => {
               Read All Testimonials
             </Button>
           </Group>
-         )}
+         ))}
   </Container>
 </Box>
 
@@ -1172,26 +1182,26 @@ useEffect(() => {
         </Container>
         
         {/* Animated particles in CTA */}
-        {[...Array(20)].map((_, i) => (
+        {CTA_PARTICLES.map((particle, i) => (
           <motion.div
             key={i}
             style={{
               position: 'absolute',
-              width: Math.random() * 6 + 2,
-              height: Math.random() * 6 + 2,
+              width: particle.width,
+              height: particle.height,
               background: 'rgba(255,255,255,0.3)',
               borderRadius: '50%',
-              left: `${Math.random() * 100}%`,
-              bottom: `${Math.random() * 100}%`,
+              left: particle.x,
+              bottom: particle.y,
             }}
             animate={{
               y: [0, -50, 0],
               opacity: [0, 0.5, 0],
             }}
             transition={{
-              duration: Math.random() * 3 + 2,
+              duration: particle.duration,
               repeat: Infinity,
-              delay: Math.random() * 2,
+              delay: particle.delay,
             }}
           />
         ))}

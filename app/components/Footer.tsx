@@ -130,23 +130,25 @@ export default function Footer() {
             <Group gap="xs" mb="md">
               <Box
                 style={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: 12,
-                  background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                  width: 42,
+                  height: 42,
+                  borderRadius: '50%',
+                  overflow: 'hidden',
+                  border: '1.5px solid rgba(102,126,234,0.5)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  flexShrink: 0,
                 }}
               >
-              <Image
-                    src="/images/logo.png"
-                    alt="logo"
-                    width={48}
-                    height={48}
-                    style={{ objectFit: 'contain' }}
-                  />
-                </Box>
+                <Image
+                  src="/images/ms-logo.jpg"
+                  alt="MS Tech logo"
+                  width={42}
+                  height={42}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.04)' }}
+                />
+              </Box>
               
               <Text
                 size="xl"

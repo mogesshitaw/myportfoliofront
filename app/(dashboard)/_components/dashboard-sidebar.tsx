@@ -1,8 +1,9 @@
-﻿/* eslint-disable react-hooks/set-state-in-effect */
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client"
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 import {
   IconLayoutDashboard,
@@ -117,15 +118,22 @@ function SidebarContent({ onClose, isDark }: { onClose?: () => void; isDark: boo
                 style={{
                   width: rem(40),
                   height: rem(40),
-                  borderRadius: rem(10),
-                  background: 'linear-gradient(135deg, #228be6, #7950f2)',
+                  borderRadius: '50%',
+                  overflow: 'hidden',
+                  border: '1.5px solid rgba(102,126,234,0.5)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   flexShrink: 0,
                 }}
               >
-                <Text c="white" fw={700} size="lg">MS</Text>
+                <Image
+                  src="/images/ms-logo.jpg"
+                  alt="MS Tech logo"
+                  width={40}
+                  height={40}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.04)' }}
+                />
               </Box>
               <Text
                 fw={800}
