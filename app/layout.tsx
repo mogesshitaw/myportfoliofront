@@ -82,6 +82,9 @@ export const metadata: Metadata = {
         shortcut: '/images/ms-logo.jpg',
         apple: '/images/ms-logo.jpg',
     },
+      verification: {
+    google: "ELR30G6xXst-RZP_0c_0p0tYmRAtWAZvfh-igJf6abw",
+  },
 };
 
 const jsonLd = {
