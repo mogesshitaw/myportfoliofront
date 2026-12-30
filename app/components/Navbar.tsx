@@ -105,105 +105,101 @@ export default function Navbar() {
     return 'U';
   };
 
-  // Add CSS to body to account for fixed navbar
-  useEffect(() => {
-    if (mounted) {
-      document.body.style.paddingTop = '70px';
-      return () => {
-        document.body.style.paddingTop = '0';
-      };
-    }
-  }, [mounted]);
-
   if (!mounted) {
     return (
-      <Box
-        component="nav"
-        style={{
-          position: 'fixed',
-          top: 0,
-          width: '100%',
-          zIndex: 100,
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          backdropFilter: 'blur(12px)',
-          borderBottom: '1px solid #e5e7eb',
-          boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-        }}
-      >
-        <Container size="lg" h={70}>
-          <Flex h="100%" align="center" justify="space-between">
-            <Box component={Link} href="/" style={{ display: 'flex', alignItems: 'center', gap: rem(8) }}>
-              <Box
-                style={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: '50%',
-                  overflow: 'hidden',
-                  border: '1px solid rgba(102,126,234,0.4)',
-                }}
-              >
-                <Image
-                  src="/images/ms-logo.jpg"
-                  alt="MS Tech logo"
-                  width={40}
-                  height={40}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.04)' }}
-                />
+      <>
+        <Box
+          component="nav"
+          style={{
+            position: 'fixed',
+            top: 0,
+            width: '100%',
+            zIndex: 100,
+            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+            backdropFilter: 'blur(12px)',
+            borderBottom: '1px solid #e5e7eb',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+          }}
+        >
+          <Container size="lg" h={70}>
+            <Flex h="100%" align="center" justify="space-between">
+              <Box component={Link} href="/" style={{ display: 'flex', alignItems: 'center', gap: rem(8) }}>
+                <Box
+                  style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: '50%',
+                    overflow: 'hidden',
+                    border: '1px solid rgba(102,126,234,0.4)',
+                  }}
+                >
+                  <Image
+                    src="/images/ms-logo.jpg"
+                    alt="MS Tech logo"
+                    width={40}
+                    height={40}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.04)' }}
+                  />
+                </Box>
+                <Title order={3}>Moges Shitaw</Title>
               </Box>
-              <Title order={3}>Moges Shitaw</Title>
-            </Box>
-            <Group gap="xs">
-              <Loader size="sm" color="blue" />
-            </Group>
-          </Flex>
-        </Container>
-      </Box>
+              <Group gap="xs">
+                <Loader size="sm" color="blue" />
+              </Group>
+            </Flex>
+          </Container>
+        </Box>
+        <Box h={70} aria-hidden="true" />
+      </>
     );
   }
 
   if (isLoading) {
     return (
-      <Box
-        component="nav"
-        style={{
-          position: 'fixed',
-          top: 0,
-          width: '100%',
-          zIndex: 100,
-          backgroundColor: isDark ? 'rgba(25, 25, 35, 0.95)' : 'rgba(255, 255, 255, 0.95)',
-          backdropFilter: 'blur(12px)',
-          borderBottom: `1px solid ${isDark ? theme.colors.dark[5] : theme.colors.gray[2]}`,
-          boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-        }}
-      >
-        <Container size="lg" h={70}>
-          <Flex h="100%" align="center" justify="space-between">
-            <Box component={Link} href="/" style={{ display: 'flex', alignItems: 'center', gap: rem(8) }}>
-              <Box
-                style={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: '50%',
-                  overflow: 'hidden',
-                  border: '1px solid rgba(102,126,234,0.4)',
-                }}
-              >
-                <Image
-                  src="/images/ms-logo.jpg"
-                  alt="MS Tech logo"
-                  width={40}
-                  height={40}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.04)' }}
-                />
+      <>
+        <Box
+          component="nav"
+          style={{
+            position: 'fixed',
+            top: 0,
+            width: '100%',
+            zIndex: 100,
+            backgroundColor: isDark ? 'rgba(25, 25, 35, 0.95)' : 'rgba(255, 255, 255, 0.95)',
+            backdropFilter: 'blur(12px)',
+            borderBottom: `1px solid ${isDark ? theme.colors.dark[5] : theme.colors.gray[2]}`,
+            boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+          }}
+        >
+          <Container size="lg" h={70}>
+            <Flex h="100%" align="center" justify="space-between">
+              <Box component={Link} href="/" style={{ display: 'flex', alignItems: 'center', gap: rem(8) }}>
+                <Box
+                  style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: '50%',
+                    overflow: 'hidden',
+                    border: '1px solid rgba(102,126,234,0.4)',
+                  }}
+                >
+                  <Image
+                    src="/images/ms-logo.jpg"
+                    alt="MS Tech logo"
+                    width={40}
+                    height={40}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.04)' }}
+                  />
+                </Box>
+                <Title order={3}>Ms Portfolios</Title>
               </Box>
-              <Title order={3}>Ms Portfolios</Title>
-            </Box>
-            <Group gap="xs">
-              <Loader size="sm" color={isDark ? 'white' : 'blue'} />
-            </Group>
-          </Flex>
-        </Container>
-      </Box>
+              <Group gap="xs">
+                <Loader size="sm" color={isDark ? 'white' : 'blue'} />
+              </Group>
+            </Flex>
+          </Container>
+        </Box>
+        <Box h={70} aria-hidden="true" />
+      </>
     );
   }
 
@@ -497,6 +493,7 @@ export default function Navbar() {
           </Flex>
         </Container>
       </Box>
+      <Box h={70} aria-hidden="true" />
 
       {/* Mobile Drawer */}
       <Drawer 
