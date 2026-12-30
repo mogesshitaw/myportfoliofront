@@ -354,6 +354,8 @@ export default function Navbar() {
                 component="a"
                 href="https://github.com/mogesshitaw"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
                 variant="subtle"
                 size="lg"
                 visibleFrom="md"
@@ -365,6 +367,8 @@ export default function Navbar() {
                 component="a"
                 href="https://www.linkedin.com/in/moges-shitaw/"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
                 variant="subtle"
                 size="lg"
                 visibleFrom="md"
@@ -376,6 +380,8 @@ export default function Navbar() {
                 component="a"
                 href="https://t.me/moges_shitaw"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Telegram profile"
                 variant="subtle"
                 size="lg"
                 visibleFrom="md"
@@ -388,6 +394,7 @@ export default function Navbar() {
               <ActionIcon
                 variant="subtle"
                 size="lg"
+                aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
                 onClick={() => toggleColorScheme()}
                 color={isDark ? 'yellow' : 'gray.6'}
               >
@@ -402,7 +409,8 @@ export default function Navbar() {
                   <Menu.Target>
                     <ActionIcon 
                       variant="subtle" 
-                      size="lg" 
+                      size="lg"
+                      aria-label="Open user menu"
                       style={{ 
                         padding: 0,
                         border: `2px solid ${theme.colors.blue[6]}`,
@@ -477,7 +485,8 @@ export default function Navbar() {
 
               {/* Mobile Menu Button */}
               <Burger 
-              opened={opened} 
+              opened={opened}
+              aria-label="Toggle navigation menu"
               onClick={toggle} 
               hiddenFrom="md" 
               size="sm"

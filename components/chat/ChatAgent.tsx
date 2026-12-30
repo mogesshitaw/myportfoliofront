@@ -89,6 +89,7 @@ const ChatAgent: React.FC = () => {
                     gradient={{ from: 'blue', to: 'grape', deg: 135 }}
                     size="xl"
                     radius="xl"
+                    aria-label="Open AI chat assistant"
                     onClick={toggleChat}
                     style={{
                         position: 'fixed',
@@ -151,6 +152,7 @@ const ChatAgent: React.FC = () => {
                             variant="transparent"
                             color="white"
                             size="sm"
+                            aria-label={isMinimized ? 'Maximize chat' : 'Minimize chat'}
                             onClick={toggleMinimize}
                         >
                             {isMinimized ? <IconMaximize size={16} /> : <IconMinus size={16} />}
@@ -159,6 +161,7 @@ const ChatAgent: React.FC = () => {
                             variant="transparent"
                             color="white"
                             size="sm"
+                            aria-label="Close chat"
                             onClick={toggleChat}
                         >
                             <IconX size={16} />

@@ -3,6 +3,7 @@
 'use client';
 
 import Link from 'next/link';
+import NextImage from 'next/image';
 import { useState, useEffect, useRef } from 'react';
 import { 
   Container, 
@@ -111,8 +112,8 @@ function createParticles(count: number, sizeRange: number, minSize: number, seed
   }));
 }
 
-const HERO_PARTICLES = createParticles(50, 4, 2, 1);
-const CTA_PARTICLES = createParticles(20, 6, 2, 101);
+const HERO_PARTICLES = createParticles(20, 4, 2, 1);
+const CTA_PARTICLES = createParticles(10, 6, 2, 101);
 
 
 export default function HomePage() {
@@ -333,12 +334,22 @@ useEffect(() => {
           display: 'flex',
           alignItems: 'center',
           overflow: 'hidden',
-          backgroundImage: 'url(/images/herro.png)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundAttachment: 'fixed',
+          backgroundColor: '#0f172a',
         }}
       >
+        <NextImage
+          src="/images/herro.png"
+          alt="Moges Shitaw developer workspace background"
+          fill
+          priority
+          sizes="100vw"
+          quality={75}
+          style={{
+            objectFit: 'cover',
+            objectPosition: 'center',
+            zIndex: 0,
+          }}
+        />
         {/* Dark Overlay for better text readability */}
         <Box
           style={{
@@ -347,6 +358,7 @@ useEffect(() => {
             left: 0,
             right: 0,
             bottom: 0,
+            zIndex: 0,
             background: isDark 
               ? 'linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.7) 100%)' 
               : 'linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%)',
@@ -391,17 +403,9 @@ useEffect(() => {
         </Box>
 
         <Container size="lg" style={{ position: 'relative', zIndex: 1 }}>
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
+          <div>
             <Stack align="center" gap="xl">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.2, duration: 0.5 }}
-              >
+              <div>
                 <Badge
                   variant="gradient"
                   gradient={{ from: '#667eea', to: '#764ba2', deg: 135 }}
@@ -411,13 +415,9 @@ useEffect(() => {
                 >
                    Available for freelance work
                 </Badge>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.6 }}
-              >
+              <div>
                 <Title
                   order={1}
                   size={isMobile ? '2.5rem' : '4rem'}
@@ -439,13 +439,9 @@ useEffect(() => {
                     Moges Shitaw
                   </Text>
                 </Title>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.6 }}
-              >
+              <div>
                 <Text
                   size="xl"
                   ta="center"
@@ -454,13 +450,9 @@ useEffect(() => {
                 >
                   {personalInfo.bio}
                 </Text>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8, duration: 0.6 }}
-              >
+              <div>
                 <Group gap="md" wrap="wrap" justify="center">
                   <Group gap="xs">
                     <IconMapPin size={18} style={{ color: 'rgba(255,255,255,0.7)' }} />
@@ -475,13 +467,9 @@ useEffect(() => {
                     <Text style={{ color: 'rgba(255,255,255,0.7)' }}>{personalInfo.experience}+ years experience</Text>
                   </Group> */}
                 </Group>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1, duration: 0.6 }}
-              >
+              <div>
                 <Group justify="center" gap="md">
                   <Button
                     component={Link}
@@ -505,19 +493,17 @@ useEffect(() => {
                     Contact Me
                   </Button>
                 </Group>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.2, duration: 0.6 }}
-              >
+              <div>
                 <Group gap="md">
                   <Tooltip label="GitHub">
                     <ActionIcon
                       component="a"
                       href={personalInfo.github}
                       target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub profile"
                       size="xl"
                       variant="subtle"
                       style={{ color: 'white', backgroundColor: 'rgba(255,255,255,0.1)' }}
@@ -530,6 +516,8 @@ useEffect(() => {
                       component="a"
                       href={personalInfo.linkedin}
                       target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn profile"
                       size="xl"
                       variant="subtle"
                       style={{ color: 'white', backgroundColor: 'rgba(255,255,255,0.1)' }}
@@ -542,6 +530,8 @@ useEffect(() => {
                       component="a"
                       href={personalInfo.twitter}
                       target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Twitter profile"
                       size="xl"
                       variant="subtle"
                       style={{ color: 'white', backgroundColor: 'rgba(255,255,255,0.1)' }}
@@ -550,7 +540,7 @@ useEffect(() => {
                     </ActionIcon>
                   </Tooltip>
                 </Group>
-              </motion.div>
+              </div>
 
               <motion.div
                 animate={{ y: [0, 10, 0] }}
@@ -559,7 +549,7 @@ useEffect(() => {
                 <IconChevronRight size={24} style={{ transform: 'rotate(90deg)', opacity: 0.6, color: 'white' }} />
               </motion.div>
             </Stack>
-          </motion.div>
+          </div>
         </Container>
       </Box>
 
@@ -680,7 +670,7 @@ useEffect(() => {
                       color={isDark ? 'gray.4' : 'dark.6'}
                       size="sm"
                     >
-                      Read more
+                      Explore {service.title}
                     </Button>
                   </Paper>
                 </motion.div>
@@ -1085,6 +1075,7 @@ useEffect(() => {
               <ActionIcon
                 key={idx}
                 size="sm"
+                aria-label={`View testimonial ${idx + 1}`}
                 variant={currentTestimonialIndex === idx ? 'filled' : 'light'}
                 onClick={() => {
                   // በእጅ ሲቀየር እንቅስቃሴውን አቁም
@@ -1219,6 +1210,7 @@ useEffect(() => {
             <ActionIcon
               size="xl"
               radius="xl"
+              aria-label="Scroll to top"
               variant="gradient"
               gradient={{ from: '#667eea', to: '#764ba2', deg: 135 }}
               onClick={scrollToTop}

@@ -174,6 +174,8 @@ export default function Footer() {
                     component="a"
                     href={social.href}
                     target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
                     size="lg"
                     radius="xl"
                     variant="light"
@@ -193,7 +195,7 @@ export default function Footer() {
           {/* Quick Links Sections */}
           {footerLinks.map((section) => (
             <Box key={section.title}>
-              <Title order={4} size="sm" c={isDark ? 'white' : 'gray.3'} mb="md" fw={600}>
+              <Title order={3} size="sm" c={isDark ? 'white' : 'gray.3'} mb="md" fw={600}>
                 {section.title}
               </Title>
               <Stack gap="xs">
@@ -258,6 +260,7 @@ export default function Footer() {
             <ActionIcon
               variant="subtle"
               size="md"
+              aria-label="Scroll to top"
               onClick={scrollToTop}
               style={{
                 color: isDark ? theme.colors.gray[5] : '#9ca3af',
